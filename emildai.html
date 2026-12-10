@@ -64,6 +64,12 @@ a:focus-visible{outline:3px solid var(--red-text);outline-offset:3px}
 .idcard p{margin:0 0 6px;font-size:15px}
 .idcard .tags{margin-top:14px}
 
+.idcard{position:relative;padding-top:30px}
+.idcard::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;border-bottom:2px solid var(--ink);background:linear-gradient(90deg,var(--research) 0 33.33%,var(--work) 33.33% 66.66%,var(--volunteer) 66.66%)}
+.idcard .tag:nth-child(3n+1),.idcard .btn:nth-child(3n+1){background:var(--research)}
+.idcard .tag:nth-child(3n+2),.idcard .btn:nth-child(3n+2){background:var(--work)}
+.idcard .tag:nth-child(3n+3),.idcard .btn:nth-child(3n+3){background:var(--volunteer)}
+.idcard a.btn:hover{background:var(--ink);color:var(--paper)}
 .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .btn{font-family:var(--mono);font-size:13px;font-weight:500;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:7px 11px;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
 a.btn:hover{background:var(--ink);color:var(--paper)}
