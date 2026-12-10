@@ -10,15 +10,20 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* EMILDAI page. Editorial Swiss grid with a neobrutalist edge: cream paper, near-black ink, one tomato red.
-   Contrast on cream (#F4EFE6): ink 16.1:1. --red #E4402F is 3.6:1, so it is used only for large type
-   (name, big figures). --red-text #B82D1C is 5.4:1 and carries links and small red text. */
+   "Sunset" palette: each experience type has its own card colour (research peach, work pink,
+   volunteering lilac). Contrast: ink #141414 is 17:1 on the background and 10:1 or more on every card
+   colour. Red #B3261E is 6.0:1 on the background (AA for all text); on card colours it drops to
+   about 3.6:1, so links inside coloured cards use ink instead. */
 :root{
-  --paper:#F4EFE6;
+  --paper:#FFF4EC;
   --ink:#141414;
   --muted:#4A4540;
-  --card:#FBF8F2;
-  --red:#E4402F;
-  --red-text:#B82D1C;
+  --card:#FFFFFF;
+  --research:#FFB38A;
+  --work:#F7A8C4;
+  --volunteer:#C7B8FF;
+  --red:#B3261E;
+  --red-text:#B3261E;
   --serif:"Instrument Serif", "Fraunces", Georgia, "Times New Roman", serif;
   --sans:"Inter", "Helvetica Neue", Arial, sans-serif;
   --mono:"JetBrains Mono", "IBM Plex Mono", "Courier New", monospace;
@@ -84,6 +89,19 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,56px);lin
 .card p{margin:0}
 .card .fit{margin-top:auto;padding-top:14px;border-top:2px solid var(--ink);font-size:15px}
 .card .fit b{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-right:6px}
+/* Card colours by experience type */
+.card.research{background:var(--research)}
+.card.work{background:var(--work)}
+.card.volunteer{background:var(--volunteer)}
+.card.research .org,.card.work .org,.card.volunteer .org,.card.volunteer .list em{color:#3A3330}
+.card.research a,.card.work a,.card.volunteer a{color:var(--ink)}
+.card.volunteer .list{border-top:0}
+.card.volunteer .list li{border-bottom-color:var(--ink)}
+.card.volunteer .list li:last-child{border-bottom:0}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 28px}
+.tag.research{background:var(--research)}
+.tag.work{background:var(--work)}
+.tag.volunteer{background:var(--volunteer)}
 .featured{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .featured .card:first-child{grid-column:1 / span 2}
 .featured .card:first-child h3{font-size:40px}
@@ -200,9 +218,10 @@ footer .small{font-size:14px;color:var(--muted)}
 <section aria-labelledby="h-now">
   <div class="wrap">
     <div class="shead"><span class="n">02</span><h2 id="h-now">Current work on AI and data</h2><p>The three pieces of work closest to the Law Stream: a policy clinic on AI regulation, a newsletter, and a master's thesis on digital sovereignty.</p></div>
+    <p class="legend" aria-label="Card colours"><span class="tag research">Research</span><span class="tag work">Work</span><span class="tag volunteer">Volunteering</span></p>
     <div class="featured">
 
-      <article class="card">
+      <article class="card research">
         <div class="tags"><span class="tag solid">2026</span><span class="tag">AI law</span><span class="tag">Comparative law</span></div>
         <h3>Research Group Member, AI Policy Clinic</h3>
         <p class="org">Center for AI and Digital Policy (CAIDP) · remote, volunteer · Jan. – Apr. 2026</p>
@@ -210,7 +229,7 @@ footer .small{font-size:14px;color:var(--muted)}
         <p class="fit"><b>For the programme</b> Reading primary AI legislation and assessing a national framework, the groundwork for Comparative Law of AI and Law and Ethics of AI at Pisa.</p>
       </article>
 
-      <article class="card">
+      <article class="card research">
         <div class="tags"><span class="tag solid">Since 2026</span><span class="tag">Writing</span></div>
         <h3>Governing AI: Upside Down Project</h3>
         <p class="org">Personal newsletter · Substack</p>
@@ -218,7 +237,7 @@ footer .small{font-size:14px;color:var(--muted)}
         <p class="fit"><b>For the programme</b> Explaining regulation to readers outside the field. <a href="https://substack.com/@vdacal" target="_blank" rel="noopener">Read the newsletter</a></p>
       </article>
 
-      <article class="card" style="grid-column:1 / -1">
+      <article class="card research" style="grid-column:1 / -1">
         <div class="tags"><span class="tag solid">2023 – 2025</span><span class="tag">Data governance</span><span class="tag">Digital sovereignty</span></div>
         <h3>Master's thesis on digital sovereignty</h3>
         <p class="org">Sorbonne Nouvelle (IHEAL) · supervised by Franck Poupeau</p>
@@ -236,7 +255,7 @@ footer .small{font-size:14px;color:var(--muted)}
     <div class="shead"><span class="n">03</span><h2 id="h-before">Before that</h2><p>Digital rights advocacy, research with personal data, and legal practice in Brazil.</p></div>
     <div class="grid2">
 
-      <article class="card">
+      <article class="card work">
         <div class="tags"><span class="tag solid">Mar. – Sept. 2025</span><span class="tag">Digital rights</span><span class="tag">Cybersecurity</span></div>
         <h3>Trilingual Advocacy Assistant</h3>
         <p class="org">Forus International, Paris · internship</p>
@@ -244,7 +263,7 @@ footer .small{font-size:14px;color:var(--muted)}
         <p class="fit"><b>For the programme</b> Internet governance seen from multilateral forums, and a co-written op-ed on how cyber protections can undermine the space for civil society.</p>
       </article>
 
-      <article class="card">
+      <article class="card research">
         <div class="tags"><span class="tag solid">Oct. 2024 – Mar. 2025</span><span class="tag">Data protection</span><span class="tag">Research</span></div>
         <h3>Research Assistant</h3>
         <p class="org">Institut des Sciences Sociales du Politique (ISP/CNRS), Paris · internship</p>
@@ -252,7 +271,7 @@ footer .small{font-size:14px;color:var(--muted)}
         <p class="fit"><b>For the programme</b> Handling personal data in practice: consent and anonymisation.</p>
       </article>
 
-      <article class="card" style="grid-column:1 / -1">
+      <article class="card work" style="grid-column:1 / -1">
         <div class="tags"><span class="tag solid">2014 – 2022</span><span class="tag">Legal practice</span></div>
         <h3>Law degree and practice as a lawyer</h3>
         <p class="org">Federal University of Mato Grosso do Sul (UFMS) · EGS Advogados Associados, Campo Grande, Brazil</p>
@@ -267,6 +286,7 @@ footer .small{font-size:14px;color:var(--muted)}
 <section aria-labelledby="h-vol">
   <div class="wrap">
     <div class="shead"><span class="n">04</span><h2 id="h-vol">Volunteering</h2><p>Since 2013, in Brazil, Peru, Spain and France.</p></div>
+    <div class="card volunteer">
     <ul class="list">
       <li><span class="y num">2023 – 2026</span><p><strong>Volunteer tutor</strong> · AFEV, Paris · weekly tutoring for pupils from working-class neighbourhoods, for nearly three years</p></li>
       <li><span class="y num">2021 – 2022</span><p><strong>Pro bono legal support</strong> · Nós Seguras, Campo Grande, Brazil · legal support for women affected by domestic violence, alongside my work as a lawyer</p></li>
@@ -274,6 +294,7 @@ footer .small{font-size:14px;color:var(--muted)}
       <li><span class="y num">2019, 2023</span><p><strong>Agroforestry and permaculture farms</strong> · CatFarm, Poussan, France · a private farm, Barcelona, Spain · Ferme Primavesi, Terenos, Brazil</p></li>
       <li><span class="y num">2013</span><p><strong>Hospital volunteering</strong> · Superliga project, Campo Grande, Brazil · my first volunteering commitment</p></li>
     </ul>
+    </div>
   </div>
 </section>
 
