@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitória Dacal · EMILDAI Law Stream</title>
+<meta name="description" content="Vitória Dacal, lawyer trained in Brazil and Paris. Supporting page for an application to the EMILDAI master's, Law Stream.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* EMILDAI page. Editorial Swiss grid with a neobrutalist edge: cream paper, near-black ink, one tomato red.
+   Contrast on cream (#F4EFE6): ink 16.1:1. --red #E4402F is 3.6:1, so it is used only for large type
+   (name, big figures). --red-text #B82D1C is 5.4:1 and carries links and small red text. */
+:root{
+  --paper:#F4EFE6;
+  --ink:#141414;
+  --muted:#4A4540;
+  --card:#FBF8F2;
+  --red:#E4402F;
+  --red-text:#B82D1C;
+  --serif:"Instrument Serif", "Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", "Helvetica Neue", Arial, sans-serif;
+  --mono:"JetBrains Mono", "IBM Plex Mono", "Courier New", monospace;
+  --shadow:6px 6px 0 var(--ink);
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--red-text);text-decoration-thickness:2px;text-underline-offset:3px}
+a:hover{background:var(--ink);color:var(--paper);text-decoration:none}
+a:focus-visible{outline:3px solid var(--red-text);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:12px;top:12px;background:var(--ink);color:var(--paper);padding:8px 12px;z-index:10}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.num{font-variant-numeric:tabular-nums lining-nums}
+
+/* Mono tags */
+.tag{display:inline-block;font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.3;border:2px solid var(--ink);padding:3px 8px;background:var(--paper);color:var(--ink)}
+.tag.solid{background:var(--ink);color:var(--paper)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Top strip */
+.strip{border-bottom:2px solid var(--ink);font-family:var(--mono);font-size:12.5px;letter-spacing:.03em}
+.strip .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;padding-top:10px;padding-bottom:10px}
+.strip span{color:var(--muted)}
+.strip b{color:var(--ink);font-weight:500}
+
+/* Hero: name, role, focus */
+.hero{padding:56px 0 48px;border-bottom:2px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.hero .label{grid-column:1 / span 12}
+.name-h{grid-column:1 / span 12;font-family:var(--serif);font-weight:400;font-size:clamp(64px,11vw,148px);line-height:.92;letter-spacing:-.02em;color:var(--red);margin:8px 0 0}
+.role{grid-column:1 / span 12;font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);line-height:1.15;margin:0}
+.lede{grid-column:1 / span 7;font-size:19px;line-height:1.6;margin:12px 0 0;max-width:62ch}
+.id{grid-column:9 / span 4;align-self:end}
+.idcard{background:var(--card);border:2px solid var(--ink);box-shadow:var(--shadow);padding:20px 20px 22px}
+.idcard p{margin:0 0 6px;font-size:15px}
+.idcard .tags{margin-top:14px}
+
+.contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{font-family:var(--mono);font-size:13px;font-weight:500;border:2px solid var(--ink);background:var(--paper);color:var(--ink);padding:7px 11px;text-decoration:none;box-shadow:3px 3px 0 var(--ink)}
+a.btn:hover{background:var(--ink);color:var(--paper)}
+a.btn:active{transform:translate(3px,3px);box-shadow:none}
+
+/* Sections */
+section{padding:56px 0;border-bottom:2px solid var(--ink)}
+.shead{display:grid;grid-template-columns:120px 1fr;gap:8px 24px;align-items:baseline;margin-bottom:32px}
+.shead .n{font-family:var(--mono);font-size:13px;font-weight:700}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin:0;letter-spacing:-.005em;text-wrap:balance}
+.shead p{grid-column:2;margin:6px 0 0;color:var(--muted);max-width:64ch}
+
+/* Big figures */
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.fig{border-top:2px solid var(--ink);padding-top:14px}
+.fig .v{font-family:var(--serif);font-size:clamp(64px,8vw,104px);line-height:.9;color:var(--red);letter-spacing:-.02em}
+.fig .t{font-size:15px;line-height:1.5;margin-top:12px;max-width:28ch}
+
+/* Cards */
+.card{background:var(--card);border:2px solid var(--ink);box-shadow:var(--shadow);padding:24px 24px 26px;display:flex;flex-direction:column;gap:12px}
+.card h3{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.08;margin:0}
+.card .org{font-size:14.5px;color:var(--muted);margin:0;font-weight:500}
+.card p{margin:0}
+.card .fit{margin-top:auto;padding-top:14px;border-top:2px solid var(--ink);font-size:15px}
+.card .fit b{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-right:6px}
+.featured{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.featured .card:first-child{grid-column:1 / span 2}
+.featured .card:first-child h3{font-size:40px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+blockquote.thesis-title{margin:0;font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.3}
+
+/* Fit table */
+.fit-table{width:100%;border-collapse:collapse;border:2px solid var(--ink);background:var(--card);box-shadow:var(--shadow)}
+.fit-table th,.fit-table td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:2px solid var(--ink)}
+.fit-table tr:last-child th,.fit-table tr:last-child td{border-bottom:0}
+.fit-table thead th{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;background:var(--ink);color:var(--paper)}
+.fit-table tbody th{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;width:26%}
+.fit-table td.where{width:24%;font-family:var(--mono);font-size:13px;line-height:1.5}
+
+/* Path */
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border:2px solid var(--ink)}
+.path div{padding:16px 18px;border-right:2px solid var(--ink)}
+.path div:last-child{border-right:0}
+.path .tag{margin-bottom:8px}
+.path p{margin:0;font-size:15px}
+
+/* Languages */
+.langs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.lang{border-top:2px solid var(--ink);padding-top:14px}
+.lang .l{font-family:var(--serif);font-size:38px;line-height:1}
+.lang .lv{font-family:var(--mono);font-size:13px;font-weight:700;margin:8px 0 6px}
+.lang p{margin:0;font-size:15px}
+.note{margin:24px 0 0;font-size:15px;color:var(--muted)}
+
+/* Lists */
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.list li{display:grid;grid-template-columns:120px 1fr;gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--ink)}
+.list .y{font-family:var(--mono);font-size:13px;font-weight:500;line-height:1.9}
+.list p{margin:0}
+.list em{color:var(--muted)}
+.list strong{font-weight:600}
+
+footer{padding:56px 0 64px}
+footer .big{font-family:var(--serif);font-size:clamp(34px,4.6vw,56px);line-height:1.05;margin:0 0 18px}
+footer p{margin:0 0 8px}
+footer .small{font-size:14px;color:var(--muted)}
+
+@media (max-width:900px){
+  .lede,.id{grid-column:1 / span 12}
+  .featured{grid-template-columns:1fr}
+  .featured .card:first-child{grid-column:auto}
+  .figs,.langs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .wrap{padding:0 18px}
+  .hero{padding:36px 0 36px}
+  section{padding:40px 0}
+  .shead{grid-template-columns:1fr}
+  .shead p{grid-column:1}
+  .grid2,.path{grid-template-columns:1fr}
+  .path div{border-right:0;border-bottom:2px solid var(--ink)}
+  .path div:last-child{border-bottom:0}
+  .list li{grid-template-columns:1fr}
+  .fit-table thead{display:none}
+  .fit-table,.fit-table tbody,.fit-table tr,.fit-table th,.fit-table td{display:block;width:auto}
+  .fit-table tr{border-bottom:2px solid var(--ink)}
+  .fit-table tr:last-child{border-bottom:0}
+  .fit-table th,.fit-table td{border-bottom:0;padding:10px 16px}
+  .fit-table tbody th{padding-top:16px}
+  .fit-table td.where{padding-bottom:16px}
+  .card{box-shadow:4px 4px 0 var(--ink)}
+}
+@media print{
+  body{font-size:11pt;background:#fff}
+  .card,.idcard,.fit-table{box-shadow:none}
+  .btn{box-shadow:none}
+  a{color:var(--ink)}
+  section{break-inside:avoid-page}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="strip">
+  <div class="wrap">
+    <span><b>dacalvitoria.github.io/emildai</b></span>
+    <span>Application · EMILDAI · Law Stream</span>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <p class="label tags"><span class="tag solid">EMILDAI · Law Stream</span><span class="tag">Data protection</span><span class="tag">AI law</span><span class="tag">Digital regulation</span></p>
+    <h1 class="name-h">Vitória Dacal</h1>
+    <p class="role">Lawyer · AI governance, data protection and digital regulation</p>
+    <p class="lede">I trained and practised as a lawyer in Brazil, then completed a master&#39;s at Sorbonne Nouvelle with the highest average in my cohort and a thesis on digital sovereignty. I now work on AI regulation: reading the texts (EU AI Act, GDPR, OECD AI Principles, UNESCO Recommendation), comparing them across countries and turning them into concrete obligations.</p>
+    <div class="id">
+      <div class="idcard">
+        <p>Lawyer (Brazil, 2021 – 2022)</p>
+        <p>Master&#39;s, Sorbonne Nouvelle (IHEAL), 2025</p>
+        <p>Based in Paris</p>
+        <div class="tags"><span class="tag">FR</span><span class="tag">EN</span><span class="tag">ES</span><span class="tag">PT</span></div>
+        <div class="contact">
+          <a class="btn" href="mailto:v_dacal@hotmail.com">Email</a>
+          <a class="btn" href="https://www.linkedin.com/in/dacalvitoria">LinkedIn</a>
+          <a class="btn" href="https://substack.com/@vdacal">Substack</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section aria-labelledby="h-figs">
+  <div class="wrap">
+    <div class="shead"><span class="n">01</span><h2 id="h-figs">In numbers</h2></div>
+    <div class="figs">
+      <div class="fig"><div class="v num">16.46</div><div class="t">out of 20, the highest average in my cohort, Master's at Sorbonne Nouvelle (IHEAL)</div></div>
+      <div class="fig"><div class="v num">75+</div><div class="t">countries in the comparative AI policy analysis I contributed to at CAIDP</div></div>
+      <div class="fig"><div class="v num">70+</div><div class="t">civil society organisations in 86 countries, in the Forus working groups I co-led</div></div>
+      <div class="fig"><div class="v num">4</div><div class="t">working languages: French, English, Spanish, Portuguese</div></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-now">
+  <div class="wrap">
+    <div class="shead"><span class="n">02</span><h2 id="h-now">Current work on AI and data</h2><p>The three pieces of work closest to the Law Stream: a policy clinic on AI regulation, a newsletter, and a master's thesis on digital sovereignty.</p></div>
+    <div class="featured">
+
+      <article class="card">
+        <div class="tags"><span class="tag solid">2026</span><span class="tag">AI law</span><span class="tag">Comparative law</span></div>
+        <h3>Research Group Member, AI Policy Clinic</h3>
+        <p class="org">Center for AI and Digital Policy (CAIDP) · remote, volunteer · Jan. – Apr. 2026</p>
+        <p>Contributed to the group's comparative analysis of AI policies in more than 75 countries, assessed against the EU AI Act, the UNESCO Recommendation on the Ethics of AI and the OECD AI Principles. Wrote the Saudi Arabia report for the AI &amp; Democratic Values Index, working from the legal texts. Completed with distinction.</p>
+        <p class="fit"><b>For the programme</b> Reading primary AI legislation and assessing a national framework, the groundwork for Comparative Law of AI and Law and Ethics of AI at Pisa.</p>
+      </article>
+
+      <article class="card">
+        <div class="tags"><span class="tag solid">Since 2026</span><span class="tag">Writing</span></div>
+        <h3>Governing AI: Upside Down Project</h3>
+        <p class="org">Personal newsletter · Substack</p>
+        <p>Essays on AI governance and digital sovereignty, with a focus on Latin America.</p>
+        <p class="fit"><b>For the programme</b> Explaining regulation to readers outside the field. <a href="https://substack.com/@vdacal">Read the newsletter</a></p>
+      </article>
+
+      <article class="card" style="grid-column:1 / -1">
+        <div class="tags"><span class="tag solid">2023 – 2025</span><span class="tag">Data governance</span><span class="tag">Digital sovereignty</span></div>
+        <h3>Master's thesis on digital sovereignty</h3>
+        <p class="org">Sorbonne Nouvelle (IHEAL) · supervised by Franck Poupeau</p>
+        <blockquote class="thesis-title" lang="fr">« Cartographies du cybermonde : l'utopie et la souveraineté numérique en dispute »</blockquote>
+        <p>Cartographies of the Cyberworld: Contested Utopia and Digital Sovereignty. I finished the master's with the highest average in my cohort (16.46/20).</p>
+        <p class="fit"><b>For the programme</b> A research base in digital sovereignty and data governance, the themes of the Data Governance module at DCU.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-before">
+  <div class="wrap">
+    <div class="shead"><span class="n">03</span><h2 id="h-before">Before that</h2><p>Digital rights advocacy, research with personal data, and legal practice in Brazil.</p></div>
+    <div class="grid2">
+
+      <article class="card">
+        <div class="tags"><span class="tag solid">Mar. – Sept. 2025</span><span class="tag">Digital rights</span><span class="tag">Cybersecurity</span></div>
+        <h3>Trilingual Advocacy Assistant</h3>
+        <p class="org">Forus International, Paris · internship</p>
+        <p>Co-led the Digital Rights and Enabling Environment working groups of a network of more than 70 civil society organisations in 86 countries. Prepared the network's participation in the IGF, the OECD and UN processes (HLPF, FfD4). Contributed to a mapping of the barriers civil society faces in internet governance processes (CADE project), and co-wrote an op-ed on how cyber protections can undermine the space for civil society.</p>
+        <p class="fit"><b>For the programme</b> Internet governance seen from multilateral forums, and a first written position on cybersecurity law.</p>
+      </article>
+
+      <article class="card">
+        <div class="tags"><span class="tag solid">Oct. 2024 – Mar. 2025</span><span class="tag">Data protection</span><span class="tag">Research</span></div>
+        <h3>Research Assistant</h3>
+        <p class="org">Institut des Sciences Sociales du Politique (ISP/CNRS), Paris · internship</p>
+        <p>Interviews with exiled academics and artists for the participatory Géo-Récits project, with informed consent and anonymisation. Co-organised a multi-day Franco-Brazilian seminar, with sessions at the Collège de France.</p>
+        <p class="fit"><b>For the programme</b> Handling personal data in practice: consent and anonymisation.</p>
+      </article>
+
+      <article class="card">
+        <div class="tags"><span class="tag solid">2014 – 2022</span><span class="tag">Legal practice</span></div>
+        <h3>Law degree and practice as a lawyer</h3>
+        <p class="org">Federal University of Mato Grosso do Sul (UFMS) · EGS Advogados Associados, Campo Grande, Brazil</p>
+        <p>Five-year law degree (2014 – 2019), with internships at the state court, the state court of audit and the public prosecutor's office. Practised as a lawyer from February 2021 to June 2022: administrative and judicial proceedings before state courts, more than 50 pleadings and motions drafted, hearings.</p>
+        <p class="fit"><b>For the programme</b> Formal legal training and the habit of applying a rule to a real case.</p>
+      </article>
+
+      <article class="card">
+        <div class="tags"><span class="tag solid">2021 – 2022</span><span class="tag">Fundamental rights</span></div>
+        <h3>Pro bono legal support</h3>
+        <p class="org">Nós Seguras, Campo Grande, Brazil</p>
+        <p>Legal support for women affected by domestic violence, alongside my work as a lawyer.</p>
+        <p class="fit"><b>For the programme</b> Fundamental rights seen from the people a rule is meant to protect.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-fit">
+  <div class="wrap">
+    <div class="shead"><span class="n">04</span><h2 id="h-fit">Fit with the Law Stream</h2><p>The four areas of the stream, and where each one already appears in my work.</p></div>
+    <table class="fit-table">
+      <thead><tr><th scope="col">Area</th><th scope="col">What I have done</th><th scope="col">Where</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Data protection</th><td>Collected and anonymised interview data under informed consent. Working knowledge of the GDPR and of Brazil's LGPD.</td><td class="where">ISP/CNRS, 2024 – 25</td></tr>
+        <tr><th scope="row">Data governance</th><td>Master's thesis on digital sovereignty. Mapping of civil society participation in internet governance processes.</td><td class="where">Sorbonne Nouvelle, 2025 · Forus, CADE project, 2025</td></tr>
+        <tr><th scope="row">Cybersecurity</th><td>Co-wrote an op-ed on how cyber protections can undermine the enabling environment for civil society.</td><td class="where">EU SEE / Hivos, 2025</td></tr>
+        <tr><th scope="row">AI law and ethics</th><td>Comparative analysis of national AI policies against the EU AI Act, UNESCO and OECD standards. Two BlueDot Impact courses: AI Governance and AGI Strategy, Frontier AI Governance.</td><td class="where">CAIDP, 2026 · BlueDot Impact, 2026</td></tr>
+      </tbody>
+    </table>
+    <div class="path">
+      <div><span class="tag solid">Year 1</span><p>Dublin City University: EU data protection law, data governance, legal research.</p></div>
+      <div><span class="tag solid">Year 2 · Semester 3</span><p>Mobility track, chosen by specialisation and teaching language.</p></div>
+      <div><span class="tag solid">Year 2 · Semester 4</span><p>Università di Pisa: Law and Ethics of AI, internship and dissertation.</p></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-lang">
+  <div class="wrap">
+    <div class="shead"><span class="n">05</span><h2 id="h-lang">Languages</h2><p>All the teaching languages of the stream are among my working languages.</p></div>
+    <div class="langs">
+      <div class="lang"><div class="l">French</div><div class="lv">C2</div><p>Master's and work in Paris. Teaching language of Track A (Avignon Université).</p></div>
+      <div class="lang"><div class="l">English</div><div class="lv">C2</div><p>Teaching language at DCU and Pisa. Working language at Forus and CAIDP.</p></div>
+      <div class="lang"><div class="l">Spanish</div><div class="lv">C2</div><p>Teaching language of Track B (Universidad de León).</p></div>
+      <div class="lang"><div class="l">Portuguese</div><div class="lv">Native</div><p>Legal training and practice in Brazil.</p></div>
+    </div>
+    <p class="note">Also German, A2.</p>
+  </div>
+</section>
+
+<section aria-labelledby="h-pub">
+  <div class="wrap">
+    <div class="shead"><span class="n">06</span><h2 id="h-pub">Publications and talks</h2></div>
+    <ul class="list">
+      <li><span class="y num">Since 2026</span><p><a href="https://substack.com/@vdacal">Governing AI: Upside Down Project</a> · newsletter on AI governance, <em>Substack</em></p></li>
+      <li><span class="y num">2025</span><p><a href="https://eusee.hivos.org/?p=2500">When Cyber Protections Undermine the Enabling Environment</a> · op-ed co-authored with Clarisse Sih and Bibbi Abruzzini, <em>EU SEE / Hivos</em></p></li>
+      <li><span class="y num">2025</span><p>Mapping CSO Engagement in Multilateral and Multistakeholder Internet Governance Processes · contributor, <em>Forus / CADE project</em></p></li>
+      <li><span class="y num">2025</span><p><a href="https://www.forus-international.org/news/lgbtqiap-rights-and-sustainable-development-reflections-in-the-context-of-pride-month-2025">LGBTQIAP+ rights and sustainable development</a> · op-ed, <em>Forus</em></p></li>
+      <li><span class="y num">2024</span><p>Talks at Sciences Po Law School and the Diversitas conference, Portugal</p></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="h-edu">
+  <div class="wrap">
+    <div class="shead"><span class="n">07</span><h2 id="h-edu">Education</h2></div>
+    <ul class="list">
+      <li><span class="y num">2023 – 2025</span><p><strong>Master's in Social Sciences, Cooperation and Development in Latin America</strong> · Sorbonne Nouvelle (IHEAL) · 16.46/20, highest average in the cohort · thesis on digital sovereignty</p></li>
+      <li><span class="y num">2026</span><p><strong>Short courses in AI governance</strong> · BlueDot Impact · AI Governance and AGI Strategy (April), Frontier AI Governance (August)</p></li>
+      <li><span class="y num">2014 – 2019</span><p><strong>Law degree</strong> (5 years) · Federal University of Mato Grosso do Sul, Brazil · thesis on the criminalisation of LGBTphobia</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Contact</p>
+    <p><a href="mailto:v_dacal@hotmail.com">v_dacal@hotmail.com</a> · <span class="num">+33 7 80 77 67 82</span> · <a href="https://www.linkedin.com/in/dacalvitoria">LinkedIn</a> · <a href="https://substack.com/@vdacal">Substack</a></p>
+    <p class="small">See also my <a href="./ia">AI governance portfolio</a> and <a href="./droit">legal profile</a> (in French).</p>
+    <p class="small">Last updated: December 2026</p>
+  </div>
+</footer>
+</body>
+</html>
