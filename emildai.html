@@ -10,17 +10,18 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* EMILDAI page. Editorial Swiss grid with a neobrutalist edge: cream paper, near-black ink, one tomato red.
-   Colour blocks: full-width bands in the Sunset palette (coral hero, peach / pink / lilac sections),
-   white cards with 2px ink borders and hard shadows. Text is ink #141414 everywhere on colour
-   (6.5:1 on coral, 10:1+ on peach, pink, lilac). Red #B3261E (6.0:1) only on the cream background. */
+   Colour blocks: coral hero band, then full-width bands in yellow, blue, green and violet on a cream
+   background, with white cards, 2px ink borders and hard shadows. Text is ink #141414 on every colour
+   (6.5:1 on coral, 10:1 or more on the others). Red #B3261E only on cream (5.6:1). */
 :root{
-  --paper:#FFF4EC;
+  --paper:#F4EFE6;
   --ink:#141414;
   --muted:#4A4540;
   --card:#FFFFFF;
-  --research:#FFB38A;
-  --work:#F7A8C4;
-  --volunteer:#C7B8FF;
+  --research:#FFD84D;
+  --work:#B9A6FF;
+  --volunteer:#9EC5FF;
+  --green:#A8E6B8;
   --coral:#FF6B4A;
   --red:#B3261E;
   --red-text:#B3261E;
@@ -88,7 +89,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,56px);lin
 .fig:nth-child(1){background:var(--research)}
 .fig:nth-child(2){background:var(--work)}
 .fig:nth-child(3){background:var(--volunteer)}
-.fig:nth-child(4){background:var(--coral)}
+.fig:nth-child(4){background:var(--green)}
 .fig .v{font-family:var(--serif);font-size:clamp(64px,8vw,104px);line-height:.9;color:var(--ink);letter-spacing:-.02em}
 .fig .t{font-size:15px;line-height:1.5;margin-top:12px;max-width:28ch}
 
@@ -101,10 +102,11 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,56px);lin
 .card .fit b{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-right:6px}
 /* Card colours by experience type */
 .band-peach{background:var(--research)}
-.band-pink{background:var(--work)}
-.band-lilac{background:var(--volunteer)}
-.band-peach .shead p,.band-pink .shead p,.band-lilac .shead p{color:#3A3330}
-.band-peach a:not(.btn),.band-pink a:not(.btn),.band-lilac a:not(.btn){color:var(--ink)}
+.band-blue{background:var(--volunteer)}
+.band-violet{background:var(--work)}
+.band-lilac{background:var(--green)}
+.band-peach .shead p,.band-blue .shead p,.band-violet .shead p,.band-lilac .shead p{color:#3A3330}
+.band-peach a:not(.btn),.band-blue a:not(.btn),.band-violet a:not(.btn),.band-lilac a:not(.btn){color:var(--ink)}
 .card .list{border-top:0}
 .card .list li:last-child{border-bottom:0}
 /* Skills */
@@ -113,7 +115,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,56px);lin
 .skill:nth-child(1){background:var(--research)}
 .skill:nth-child(2){background:var(--work)}
 .skill:nth-child(3){background:var(--volunteer)}
-.skill:nth-child(4){background:var(--coral)}
+.skill:nth-child(4){background:var(--green)}
 .skill h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin:0 0 12px}
 .skill ul{margin:0;padding:0;list-style:none}
 .skill li{font-size:15px;line-height:1.5;padding:6px 0;border-top:1px solid var(--ink)}
@@ -264,7 +266,7 @@ footer .small{font-size:14px;color:var(--muted)}
   </div>
 </section>
 
-<section class="band-pink" aria-labelledby="h-before">
+<section class="band-blue" aria-labelledby="h-before">
   <div class="wrap">
     <div class="shead"><span class="n">03</span><h2 id="h-before">Before that</h2><p>Digital rights advocacy, research with personal data, and legal practice in Brazil.</p></div>
     <div class="grid2">
@@ -351,7 +353,7 @@ footer .small{font-size:14px;color:var(--muted)}
   </div>
 </section>
 
-<section class="band-peach" aria-labelledby="h-pub">
+<section class="band-violet" aria-labelledby="h-pub">
   <div class="wrap">
     <div class="shead"><span class="n">08</span><h2 id="h-pub">Publications and talks</h2></div>
     <ul class="list">
