@@ -47,16 +47,15 @@ a:focus-visible{outline:3px solid var(--red-text);outline-offset:3px}
 .strip span{color:var(--muted)}
 .strip b{color:var(--ink);font-weight:500}
 
-/* Hero: the statement comes first */
+/* Hero: name, role, focus */
 .hero{padding:56px 0 48px;border-bottom:2px solid var(--ink)}
 .hero-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
 .hero .label{grid-column:1 / span 12}
-.statement{grid-column:1 / span 11;font-family:var(--serif);font-weight:400;font-size:clamp(40px,6.4vw,84px);line-height:1.02;letter-spacing:-.01em;margin:8px 0 0;text-wrap:balance}
-.statement em{font-style:italic}
-.lede{grid-column:1 / span 7;font-size:19px;line-height:1.6;margin:8px 0 0;max-width:62ch}
+.name-h{grid-column:1 / span 12;font-family:var(--serif);font-weight:400;font-size:clamp(64px,11vw,148px);line-height:.92;letter-spacing:-.02em;color:var(--red);margin:8px 0 0}
+.role{grid-column:1 / span 12;font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);line-height:1.15;margin:0}
+.lede{grid-column:1 / span 7;font-size:19px;line-height:1.6;margin:12px 0 0;max-width:62ch}
 .id{grid-column:9 / span 4;align-self:end}
 .idcard{background:var(--card);border:2px solid var(--ink);box-shadow:var(--shadow);padding:20px 20px 22px}
-.idcard .name{font-family:var(--serif);font-size:44px;line-height:1;color:var(--red);margin:0 0 10px}
 .idcard p{margin:0 0 6px;font-size:15px}
 .idcard .tags{margin-top:14px}
 
@@ -128,7 +127,7 @@ footer p{margin:0 0 8px}
 footer .small{font-size:14px;color:var(--muted)}
 
 @media (max-width:900px){
-  .statement,.lede,.id{grid-column:1 / span 12}
+  .lede,.id{grid-column:1 / span 12}
   .featured{grid-template-columns:1fr}
   .featured .card:first-child{grid-column:auto}
   .figs,.langs{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -173,14 +172,14 @@ footer .small{font-size:14px;color:var(--muted)}
 
 <header class="hero">
   <div class="wrap hero-grid">
-    <p class="label tags"><span class="tag solid">Statement</span><span class="tag">AI governance</span><span class="tag">Digital sovereignty</span></p>
-    <h1 class="statement">Rules on data and AI are drafted in a few places and applied everywhere. I study <em>what happens in between.</em></h1>
-    <p class="lede">A text adopted in one jurisdiction gets read, copied, adapted or resisted in another, and the people it ends up applying to rarely had a say in drafting it. I look at that gap: how AI and data rules compare across countries, what digital sovereignty means in practice, and when a protection for some becomes a risk for others. I come to it as a lawyer, with a master&#39;s thesis on digital sovereignty and recent work on AI policy at CAIDP and on digital rights at Forus.</p>
+    <p class="label tags"><span class="tag solid">EMILDAI · Law Stream</span><span class="tag">Data protection</span><span class="tag">AI law</span><span class="tag">Digital regulation</span></p>
+    <h1 class="name-h">Vitória Dacal</h1>
+    <p class="role">Lawyer · AI governance, data protection and digital regulation</p>
+    <p class="lede">I trained and practised as a lawyer in Brazil, then completed a master&#39;s at Sorbonne Nouvelle with the highest average in my cohort and a thesis on digital sovereignty. I now work on AI regulation: reading the texts (EU AI Act, GDPR, OECD AI Principles, UNESCO Recommendation), comparing them across countries and turning them into concrete obligations.</p>
     <div class="id">
       <div class="idcard">
-        <p class="name">Vitória Dacal</p>
         <p>Lawyer (Brazil, 2021 – 2022)</p>
-        <p>Master's, Sorbonne Nouvelle (IHEAL), 2025</p>
+        <p>Master&#39;s, Sorbonne Nouvelle (IHEAL), 2025</p>
         <p>Based in Paris</p>
         <div class="tags"><span class="tag">FR</span><span class="tag">EN</span><span class="tag">ES</span><span class="tag">PT</span></div>
         <div class="contact">
@@ -224,7 +223,7 @@ footer .small{font-size:14px;color:var(--muted)}
         <div class="tags"><span class="tag solid">Since 2026</span><span class="tag">Writing</span></div>
         <h3>Governing AI: Upside Down Project</h3>
         <p class="org">Personal newsletter · Substack</p>
-        <p>Essays on AI governance and digital sovereignty.</p>
+        <p>Essays on AI governance and digital sovereignty, with a focus on Latin America.</p>
         <p class="fit"><b>For the programme</b> Explaining regulation to readers outside the field. <a href="https://substack.com/@vdacal">Read the newsletter</a></p>
       </article>
 
