@@ -184,6 +184,20 @@ footer .small{font-size:14px;color:var(--muted)}
   a{color:var(--ink)}
   section{break-inside:avoid-page}
 }
+/* Hidden photos: a small button opens each one */
+details.ph{margin-top:10px}
+details.ph summary{display:inline-block;list-style:none;cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--muted);padding:1px 7px;user-select:none}
+details.ph summary::-webkit-details-marker{display:none}
+details.ph summary::before{content:"+ "}
+details.ph[open] summary::before{content:"\2212  "}
+details.ph summary:hover{color:var(--ink);border-color:var(--ink);border-style:solid}
+details.ph summary:focus-visible{outline:3px solid var(--red-text);outline-offset:2px}
+details.ph figure{margin:10px 0 0}
+details.ph img{display:block;width:100%;max-width:420px;height:auto;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink);background:var(--card)}
+details.ph figcaption{font-size:13px;color:var(--muted);margin-top:8px}
+.phrow{display:flex;flex-wrap:wrap;gap:0 10px}
+.phrow details.ph[open]{flex-basis:100%}
+.idcard details.ph img{max-width:260px}
 </style>
 </head>
 <body>
@@ -207,6 +221,7 @@ footer .small{font-size:14px;color:var(--muted)}
         <p>Lawyer (Brazil, 2021 – 2022)</p>
         <p>Master&#39;s, Sorbonne Nouvelle (IHEAL), 2025</p>
         <p>Based in Paris</p>
+        <details class="ph"><summary>Photo</summary><figure><img src="img/vitoria.jpg" alt="Portrait of Vitória Dacal" loading="lazy"><figcaption>Vitória Dacal, Paris.</figcaption></figure></details>
         <div class="tags"><span class="tag">FR</span><span class="tag">EN</span><span class="tag">ES</span><span class="tag">PT</span></div>
         <div class="contact">
           <a class="btn" href="mailto:v_dacal@hotmail.com">Email</a>
@@ -285,6 +300,7 @@ footer .small{font-size:14px;color:var(--muted)}
         <p class="org">Institut des Sciences Sociales du Politique (ISP/CNRS), Paris · internship</p>
         <p>Interviews with exiled academics and artists for the participatory Géo-Récits project, with informed consent and anonymisation. Co-organised a multi-day Franco-Brazilian seminar, with sessions at the Collège de France.</p>
         <p class="fit"><b>For the programme</b> Handling personal data in practice: consent and anonymisation.</p>
+        <details class="ph"><summary>Photo</summary><figure><img src="img/isp.jpg" alt="Vitória Dacal at the seminar poster" loading="lazy"><figcaption>Franco-Brazilian seminar on exiled academics and artists, November 2024.</figcaption></figure></details>
       </article>
 
       <article class="card" style="grid-column:1 / -1">
@@ -307,7 +323,7 @@ footer .small{font-size:14px;color:var(--muted)}
       <li><span class="y num">2023 – 2026</span><p><strong>Volunteer tutor</strong> · AFEV, Paris · weekly tutoring for pupils from working-class neighbourhoods, for nearly three years</p></li>
       <li><span class="y num">2021 – 2022</span><p><strong>Pro bono legal support</strong> · Nós Seguras, Campo Grande, Brazil · legal support for women affected by domestic violence, alongside my work as a lawyer</p></li>
       <li><span class="y num">2018</span><p><strong>Civic education</strong> · Empower Project, Lima, Peru · civic education and community development</p></li>
-      <li><span class="y num">2019, 2023</span><p><strong>Agroforestry and permaculture farms</strong> · CatFarm, Poussan, France · a private farm, Barcelona, Spain · Ferme Primavesi, Terenos, Brazil</p></li>
+      <li><span class="y num">2019, 2023</span><div><p><strong>Agroforestry and permaculture farms</strong> · CatFarm, Poussan, France · a private farm, Barcelona, Spain · Ferme Primavesi, Terenos, Brazil</p><div class="phrow"><details class="ph"><summary>Photo · Terenos</summary><figure><img src="img/terenos.jpg" alt="Vitória Dacal building a wall at Ferme Primavesi" loading="lazy"><figcaption>Building with natural materials at Ferme Primavesi, Terenos, Brazil.</figcaption></figure></details><details class="ph"><summary>Photo · Poussan</summary><figure><img src="img/poussan.jpg" alt="Group of volunteers at CatFarm" loading="lazy"><figcaption>Volunteers at CatFarm, Poussan, France.</figcaption></figure></details></div></div></li>
       <li><span class="y num">2013</span><p><strong>Hospital volunteering</strong> · Superliga project, Campo Grande, Brazil · my first volunteering commitment</p></li>
     </ul>
     </div>
