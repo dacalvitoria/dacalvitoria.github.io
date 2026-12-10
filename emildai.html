@@ -10,10 +10,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* EMILDAI page. Editorial Swiss grid with a neobrutalist edge: cream paper, near-black ink, one tomato red.
-   "Sunset" palette: each experience type has its own card colour (research peach, work pink,
-   volunteering lilac). Contrast: ink #141414 is 17:1 on the background and 10:1 or more on every card
-   colour. Red #B3261E is 6.0:1 on the background (AA for all text); on card colours it drops to
-   about 3.6:1, so links inside coloured cards use ink instead. */
+   Colour blocks: full-width bands in the Sunset palette (coral hero, peach / pink / lilac sections),
+   white cards with 2px ink borders and hard shadows. Text is ink #141414 everywhere on colour
+   (6.5:1 on coral, 10:1+ on peach, pink, lilac). Red #B3261E (6.0:1) only on the cream background. */
 :root{
   --paper:#FFF4EC;
   --ink:#141414;
@@ -22,6 +21,7 @@
   --research:#FFB38A;
   --work:#F7A8C4;
   --volunteer:#C7B8FF;
+  --coral:#FF6B4A;
   --red:#B3261E;
   --red-text:#B3261E;
   --serif:"Instrument Serif", "Fraunces", Georgia, "Times New Roman", serif;
@@ -53,10 +53,10 @@ a:focus-visible{outline:3px solid var(--red-text);outline-offset:3px}
 .strip b{color:var(--ink);font-weight:500}
 
 /* Hero: name, role, focus */
-.hero{padding:56px 0 48px;border-bottom:2px solid var(--ink)}
+.hero{padding:56px 0 56px;border-bottom:2px solid var(--ink);background:var(--coral)}
 .hero-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
 .hero .label{grid-column:1 / span 12}
-.name-h{grid-column:1 / span 12;font-family:var(--serif);font-weight:400;font-size:clamp(64px,11vw,148px);line-height:.92;letter-spacing:-.02em;color:var(--red);margin:8px 0 0}
+.name-h{grid-column:1 / span 12;font-family:var(--serif);font-weight:400;font-size:clamp(64px,11vw,148px);line-height:.92;letter-spacing:-.02em;color:var(--ink);margin:8px 0 0}
 .role{grid-column:1 / span 12;font-family:var(--serif);font-size:clamp(26px,3.2vw,38px);line-height:1.15;margin:0}
 .lede{grid-column:1 / span 7;font-size:19px;line-height:1.6;margin:12px 0 0;max-width:62ch}
 .id{grid-column:9 / span 4;align-self:end}
@@ -84,8 +84,12 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,56px);lin
 
 /* Big figures */
 .figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.fig{border-top:2px solid var(--ink);padding-top:14px}
-.fig .v{font-family:var(--serif);font-size:clamp(64px,8vw,104px);line-height:.9;color:var(--red);letter-spacing:-.02em}
+.fig{border:2px solid var(--ink);box-shadow:var(--shadow);padding:18px 18px 20px;background:var(--card)}
+.fig:nth-child(1){background:var(--research)}
+.fig:nth-child(2){background:var(--work)}
+.fig:nth-child(3){background:var(--volunteer)}
+.fig:nth-child(4){background:var(--coral)}
+.fig .v{font-family:var(--serif);font-size:clamp(64px,8vw,104px);line-height:.9;color:var(--ink);letter-spacing:-.02em}
 .fig .t{font-size:15px;line-height:1.5;margin-top:12px;max-width:28ch}
 
 /* Cards */
@@ -96,18 +100,23 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.6vw,56px);lin
 .card .fit{margin-top:auto;padding-top:14px;border-top:2px solid var(--ink);font-size:15px}
 .card .fit b{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-right:6px}
 /* Card colours by experience type */
-.card.research{background:var(--research)}
-.card.work{background:var(--work)}
-.card.volunteer{background:var(--volunteer)}
-.card.research .org,.card.work .org,.card.volunteer .org,.card.volunteer .list em{color:#3A3330}
-.card.research a,.card.work a,.card.volunteer a{color:var(--ink)}
-.card.volunteer .list{border-top:0}
-.card.volunteer .list li{border-bottom-color:var(--ink)}
-.card.volunteer .list li:last-child{border-bottom:0}
-.legend{display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 28px}
-.tag.research{background:var(--research)}
-.tag.work{background:var(--work)}
-.tag.volunteer{background:var(--volunteer)}
+.band-peach{background:var(--research)}
+.band-pink{background:var(--work)}
+.band-lilac{background:var(--volunteer)}
+.band-peach .shead p,.band-pink .shead p,.band-lilac .shead p{color:#3A3330}
+.band-peach a:not(.btn),.band-pink a:not(.btn),.band-lilac a:not(.btn){color:var(--ink)}
+.card .list{border-top:0}
+.card .list li:last-child{border-bottom:0}
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.skill{border:2px solid var(--ink);box-shadow:var(--shadow);padding:18px 18px 20px;background:var(--card)}
+.skill:nth-child(1){background:var(--research)}
+.skill:nth-child(2){background:var(--work)}
+.skill:nth-child(3){background:var(--volunteer)}
+.skill:nth-child(4){background:var(--coral)}
+.skill h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.1;margin:0 0 12px}
+.skill ul{margin:0;padding:0;list-style:none}
+.skill li{font-size:15px;line-height:1.5;padding:6px 0;border-top:1px solid var(--ink)}
 .featured{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
 .featured .card:first-child{grid-column:1 / span 2}
 .featured .card:first-child h3{font-size:40px}
@@ -147,7 +156,7 @@ footer .small{font-size:14px;color:var(--muted)}
   .lede,.id{grid-column:1 / span 12}
   .featured{grid-template-columns:1fr}
   .featured .card:first-child{grid-column:auto}
-  .figs,.langs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .figs,.langs,.skills{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
   .wrap{padding:0 18px}
@@ -155,7 +164,7 @@ footer .small{font-size:14px;color:var(--muted)}
   section{padding:40px 0}
   .shead{grid-template-columns:1fr}
   .shead p{grid-column:1}
-  .grid2{grid-template-columns:1fr}
+  .grid2,.skills{grid-template-columns:1fr}
   .list li{grid-template-columns:1fr}
   .fit-table thead{display:none}
   .fit-table,.fit-table tbody,.fit-table tr,.fit-table th,.fit-table td{display:block;width:auto}
@@ -221,13 +230,12 @@ footer .small{font-size:14px;color:var(--muted)}
   </div>
 </section>
 
-<section aria-labelledby="h-now">
+<section class="band-peach" aria-labelledby="h-now">
   <div class="wrap">
     <div class="shead"><span class="n">02</span><h2 id="h-now">Current work on AI and data</h2><p>The three pieces of work closest to the Law Stream: a policy clinic on AI regulation, a newsletter, and a master's thesis on digital sovereignty.</p></div>
-    <p class="legend" aria-label="Card colours"><span class="tag research">Research</span><span class="tag work">Work</span><span class="tag volunteer">Volunteering</span></p>
     <div class="featured">
 
-      <article class="card research">
+      <article class="card">
         <div class="tags"><span class="tag solid">2026</span><span class="tag">AI law</span><span class="tag">Comparative law</span></div>
         <h3>Research Group Member, AI Policy Clinic</h3>
         <p class="org">Center for AI and Digital Policy (CAIDP) · remote, volunteer · Jan. – Apr. 2026</p>
@@ -235,7 +243,7 @@ footer .small{font-size:14px;color:var(--muted)}
         <p class="fit"><b>For the programme</b> Reading primary AI legislation and assessing a national framework, the groundwork for Comparative Law of AI and Law and Ethics of AI at Pisa.</p>
       </article>
 
-      <article class="card research">
+      <article class="card">
         <div class="tags"><span class="tag solid">Since 2026</span><span class="tag">Writing</span></div>
         <h3>Governing AI: Upside Down Project</h3>
         <p class="org">Personal newsletter · Substack</p>
@@ -243,7 +251,7 @@ footer .small{font-size:14px;color:var(--muted)}
         <p class="fit"><b>For the programme</b> Explaining regulation to readers outside the field. <a href="https://substack.com/@vdacal" target="_blank" rel="noopener">Read the newsletter</a></p>
       </article>
 
-      <article class="card research" style="grid-column:1 / -1">
+      <article class="card" style="grid-column:1 / -1">
         <div class="tags"><span class="tag solid">2023 – 2025</span><span class="tag">Data governance</span><span class="tag">Digital sovereignty</span></div>
         <h3>Master's thesis on digital sovereignty</h3>
         <p class="org">Sorbonne Nouvelle (IHEAL) · supervised by Franck Poupeau</p>
@@ -256,12 +264,12 @@ footer .small{font-size:14px;color:var(--muted)}
   </div>
 </section>
 
-<section aria-labelledby="h-before">
+<section class="band-pink" aria-labelledby="h-before">
   <div class="wrap">
     <div class="shead"><span class="n">03</span><h2 id="h-before">Before that</h2><p>Digital rights advocacy, research with personal data, and legal practice in Brazil.</p></div>
     <div class="grid2">
 
-      <article class="card work">
+      <article class="card">
         <div class="tags"><span class="tag solid">Mar. – Sept. 2025</span><span class="tag">Digital rights</span><span class="tag">Cybersecurity</span></div>
         <h3>Trilingual Advocacy Assistant</h3>
         <p class="org">Forus International, Paris · internship</p>
@@ -269,7 +277,7 @@ footer .small{font-size:14px;color:var(--muted)}
         <p class="fit"><b>For the programme</b> Internet governance seen from multilateral forums, and a co-written op-ed on how cyber protections can undermine the space for civil society.</p>
       </article>
 
-      <article class="card work">
+      <article class="card">
         <div class="tags"><span class="tag solid">Oct. 2024 – Mar. 2025</span><span class="tag">Data protection</span><span class="tag">Research</span></div>
         <h3>Research Assistant</h3>
         <p class="org">Institut des Sciences Sociales du Politique (ISP/CNRS), Paris · internship</p>
@@ -277,7 +285,7 @@ footer .small{font-size:14px;color:var(--muted)}
         <p class="fit"><b>For the programme</b> Handling personal data in practice: consent and anonymisation.</p>
       </article>
 
-      <article class="card work" style="grid-column:1 / -1">
+      <article class="card" style="grid-column:1 / -1">
         <div class="tags"><span class="tag solid">2014 – 2022</span><span class="tag">Legal practice</span></div>
         <h3>Law degree and practice as a lawyer</h3>
         <p class="org">Federal University of Mato Grosso do Sul (UFMS) · EGS Advogados Associados, Campo Grande, Brazil</p>
@@ -289,10 +297,10 @@ footer .small{font-size:14px;color:var(--muted)}
   </div>
 </section>
 
-<section aria-labelledby="h-vol">
+<section class="band-lilac" aria-labelledby="h-vol">
   <div class="wrap">
     <div class="shead"><span class="n">04</span><h2 id="h-vol">Volunteering</h2><p>Since 2013, in Brazil, Peru, Spain and France.</p></div>
-    <div class="card volunteer">
+    <div class="card">
     <ul class="list">
       <li><span class="y num">2023 – 2026</span><p><strong>Volunteer tutor</strong> · AFEV, Paris · weekly tutoring for pupils from working-class neighbourhoods, for nearly three years</p></li>
       <li><span class="y num">2021 – 2022</span><p><strong>Pro bono legal support</strong> · Nós Seguras, Campo Grande, Brazil · legal support for women affected by domestic violence, alongside my work as a lawyer</p></li>
@@ -304,9 +312,21 @@ footer .small{font-size:14px;color:var(--muted)}
   </div>
 </section>
 
+<section aria-labelledby="h-skills">
+  <div class="wrap">
+    <div class="shead"><span class="n">05</span><h2 id="h-skills">Skills</h2></div>
+    <div class="skills">
+      <div class="skill"><h3>Law and regulation</h3><ul><li>EU AI Act, GDPR, OECD AI Principles, UNESCO Recommendation, LGPD (Brazil)</li><li>Regulatory monitoring: tracking texts and how they are implemented</li><li>Comparative analysis of AI policies, read in the original language</li></ul></div>
+      <div class="skill"><h3>Research and writing</h3><ul><li>Document analysis, archives, qualitative interviews</li><li>Briefing notes, legal opinions, reports, articles</li></ul></div>
+      <div class="skill"><h3>Stakeholders</h3><ul><li>Mapping and consultations</li><li>Facilitating multi-stakeholder groups</li></ul></div>
+      <div class="skill"><h3>Digital</h3><ul><li>Basic website building (HTML, CSS, GitHub Pages)</li><li>Vibe coding: building with AI tools</li><li>MS Office, Google Workspace, Notion, ClickUp, Trello, Slack</li></ul></div>
+    </div>
+  </div>
+</section>
+
 <section aria-labelledby="h-fit">
   <div class="wrap">
-    <div class="shead"><span class="n">05</span><h2 id="h-fit">Fit with the Law Stream</h2><p>The four areas of the stream, and where each one already appears in my work.</p></div>
+    <div class="shead"><span class="n">06</span><h2 id="h-fit">Fit with the Law Stream</h2><p>The four areas of the stream, and where each one already appears in my work.</p></div>
     <table class="fit-table">
       <thead><tr><th scope="col">Area</th><th scope="col">What I have done</th><th scope="col">Where</th></tr></thead>
       <tbody>
@@ -321,7 +341,7 @@ footer .small{font-size:14px;color:var(--muted)}
 
 <section aria-labelledby="h-lang">
   <div class="wrap">
-    <div class="shead"><span class="n">06</span><h2 id="h-lang">Languages</h2></div>
+    <div class="shead"><span class="n">07</span><h2 id="h-lang">Languages</h2></div>
     <div class="langs">
       <div class="lang"><div class="l">French</div><div class="lv">C2</div><p>Master's at Sorbonne Nouvelle</p></div>
       <div class="lang"><div class="l">Spanish</div><div class="lv">C1</div><p>DELE</p></div>
@@ -331,9 +351,9 @@ footer .small{font-size:14px;color:var(--muted)}
   </div>
 </section>
 
-<section aria-labelledby="h-pub">
+<section class="band-peach" aria-labelledby="h-pub">
   <div class="wrap">
-    <div class="shead"><span class="n">07</span><h2 id="h-pub">Publications and talks</h2></div>
+    <div class="shead"><span class="n">08</span><h2 id="h-pub">Publications and talks</h2></div>
     <ul class="list">
       <li><span class="y num">Since 2026</span><p><a href="https://substack.com/@vdacal" target="_blank" rel="noopener">Governing AI: Upside Down Project</a> · newsletter on AI governance, <em>Substack</em></p></li>
       <li><span class="y num">2025</span><p><a href="https://eusee.hivos.org/?p=2500" target="_blank" rel="noopener">When Cyber Protections Undermine the Enabling Environment</a> · op-ed co-authored with Clarisse Sih and Bibbi Abruzzini, <em>EU SEE / Hivos</em></p></li>
@@ -346,7 +366,7 @@ footer .small{font-size:14px;color:var(--muted)}
 
 <section aria-labelledby="h-edu">
   <div class="wrap">
-    <div class="shead"><span class="n">08</span><h2 id="h-edu">Education</h2></div>
+    <div class="shead"><span class="n">09</span><h2 id="h-edu">Education</h2></div>
     <ul class="list">
       <li><span class="y num">2023 – 2025</span><p><strong>Master's in Social Sciences, Cooperation and Development in Latin America</strong> · Sorbonne Nouvelle (IHEAL) · 16.46/20, highest average in the cohort · thesis on digital sovereignty</p></li>
       <li><span class="y num">2026</span><p><strong>Short courses in AI governance</strong> · BlueDot Impact · AI Governance and AGI Strategy (April), Frontier AI Governance (August)</p></li>
